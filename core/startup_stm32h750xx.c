@@ -1531,6 +1531,7 @@ int main();
 
 extern void *_sidata, *_sdata, *_edata;
 extern void *_sbss, *_ebss;
+extern void *_siitcmram_text, *_sitcmram_text, *_eitcmram_text;
 
 void __attribute__((noreturn)) Reset_Handler()
 {
@@ -1546,6 +1547,10 @@ void __attribute__((noreturn)) Reset_Handler()
 
 	for (pDest = &_sbss; pDest != &_ebss; pDest++)
 		*pDest = 0;
+
+	// Copy ITCMRAM text section from QSPIFLASH to ITCMRAM
+	for (pSource = &_siitcmram_text, pDest = &_sitcmram_text; pDest != &_eitcmram_text; pSource++, pDest++)
+		*pDest = *pSource;
 
 	#ifndef BOOT_APP
 	SystemInit();

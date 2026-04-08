@@ -150,6 +150,23 @@ SECTIONS
 		PROVIDE(__dtcmram_bss_end__ = _edtcmram_bss);
 	} > DTCMRAM
 
+	/* ITCMRAM section for time-critical code - copied from QSPIFLASH at startup */
+	.itcmram_text :
+	{
+		. = ALIGN(4);
+		_sitcmram_text = .;
+
+		PROVIDE(__itcmram_text_start__ = _sitcmram_text);
+		*(.itcmram_text)
+		*(.itcmram_text*)
+		. = ALIGN(4);
+		_eitcmram_text = .;
+
+		PROVIDE(__itcmram_text_end__ = _eitcmram_text);
+	} > ITCMRAM AT > QSPIFLASH
+
+	_siitcmram_text = LOADADDR(.itcmram_text);
+
 	/*
 	.sdram_text :
 	{
